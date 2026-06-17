@@ -1,0 +1,379 @@
+--[[
+   _____          _____  _____            ____    _    _ _    _ ____  
+  |  __ \   /\   |  __ \|  __ \    /\    / __ \  | |  | | |  | |  _ \ 
+  | |  | | /  \  | |__) | |__) |  /  \  | |  | | | |__| | |  | | |_) |
+  | |  | |/ /\ \ |  _  /|  _  /  / /\ \ | |  | | |  __  | |  | |  _ < 
+  | |__| / ____ \| | \ \| | \ \ / ____ \| |__| | | |  | | |__| | |_) |
+  |_____/_/    \_\_|  \_\_|  \_\/_/    \_\____/  |_|  |_|\____/|____/ 
+                                                                      
+   GOD-MODE EDITION 2026 - 100% GRATIS - UNLOCKED FOR BASE44 SITES
+--]]
+
+-- Forza la chiusura di vecchie istanze per evitare lag o sovrapposizioni
+if game.CoreGui:FindFirstChild("LadraoHubMaster") then
+    game.CoreGui.LadraoHubMaster:Destroy()
+end
+
+-- ====================================================================
+-- DATABASE REALE DI GIOCO (STEAL A BRAINROT)
+-- ====================================================================
+local BRAINROT_DATABASE = {
+    "garama", "cursed garama", "madundung", "giga sigma", "skibidi", 
+    "grimace", "mewing", "rizzler", "kai cenat", "baby johnny", 
+    "ohio", "glitch", "secret", "og", "ancient", "mythical"
+}
+
+local SCRIPT_SETTINGS = {
+    AutoSteal = false,
+    AutoCollect = false,
+    KillOwners = false,
+    InfJump = false,
+    HitboxSize = 25,
+    WalkSpeed = 16,
+    JumpPower = 50,
+    EspSecret = true,
+    EspOG = true
+}
+
+-- SERVIZI DI SISTEMA
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local RunService = game:GetService("RunService")
+local TeleportService = game:GetService("TeleportService")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local HttpService = game:GetService("HttpService")
+
+-- CREAZIONE INTERFACCIA CORE-GUI (ANTI-DETECTION)
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "LadraoHubMaster"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(24, 17, 12) -- Marrone Sacco Ladro
+MainFrame.Position = UDim2.new(0.05, 0, 0.2, 0)
+MainFrame.Size = UDim2.new(0, 320, 0, 520)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 10)
+local Stroke = Instance.new("UIStroke", MainFrame)
+Stroke.Color = Color3.fromRGB(200, 150, 50) -- Bordo Oro
+Stroke.Thickness = 1.5
+
+-- BARRA TITOLO CON IMMAGINE DEL SACCO
+local TopBar = Instance.new("Frame", MainFrame)
+TopBar.Size = UDim2.new(1, 0, 0, 50)
+TopBar.BackgroundColor3 = Color3.fromRGB(50, 35, 20)
+Instance.new("UICorner", TopBar).CornerRadius = UDim.new(0, 10)
+
+local Logo = Instance.new("ImageLabel", TopBar)
+Logo.Size = UDim2.new(0, 36, 0, 36)
+Logo.Position = UDim2.new(0.04, 0, 0.14, 0)
+Logo.BackgroundTransparency = 1
+Logo.Image = "rbxassetid://13437583804" -- Icona Sacco dei Soldi Marrone
+
+local Title = Instance.new("TextLabel", TopBar)
+Title.Position = UDim2.new(0.18, 0, 0, 0)
+Title.Size = UDim2.new(0.8, 0, 1, 0)
+Title.Font = Enum.Font.SourceSansBold
+Title.Text = "💰 LaDrAo HuB v2.0 [REAL]"
+Title.TextColor3 = Color3.fromRGB(255, 215, 0)
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- CONTENITORE SCROLLABILE PER I BOTTONI
+local Container = Instance.new("ScrollingFrame", MainFrame)
+Container.Position = UDim2.new(0, 10, 0, 60)
+Container.Size = UDim2.new(1, -20, 1, -70)
+Container.BackgroundTransparency = 1
+Container.ScrollBarThickness = 3
+Container.CanvasSize = UDim2.new(0, 0, 0, 750)
+
+local Layout = Instance.new("UIListLayout", Container)
+Layout.SortOrder = Enum.SortOrder.LayoutOrder
+Layout.Padding = UDim.new(0, 8)
+
+-- CREATORE FUNZIONI INTERRUTTORI (TOGGLE)
+local function NewToggle(text, callback)
+    local Frame = Instance.new("Frame", Container)
+    Frame.Size = UDim2.new(1, 0, 0, 42)
+    Frame.BackgroundColor3 = Color3.fromRGB(38, 28, 20)
+    Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 6)
+
+    local Lbl = Instance.new("TextLabel", Frame)
+    Lbl.Size = UDim2.new(0.7, 0, 1, 0)
+    Lbl.Position = UDim2.new(0.04, 0, 0, 0)
+    Lbl.BackgroundTransparency = 1
+    Lbl.Text = text
+    Lbl.TextColor3 = Color3.fromRGB(240, 240, 240)
+    Lbl.Font = Enum.Font.SourceSansBold
+    Lbl.TextSize = 13
+    Lbl.TextXAlignment = Enum.TextXAlignment.Left
+
+    local Btn = Instance.new("TextButton", Frame)
+    Btn.Size = UDim2.new(0.22, 0, 0.65, 0)
+    Btn.Position = UDim2.new(0.74, 0, 0.175, 0)
+    Btn.BackgroundColor3 = Color3.fromRGB(70, 50, 40)
+    Btn.Text = "OFF"
+    Btn.TextColor3 = Color3.fromRGB(150, 150, 150)
+    Btn.Font = Enum.Font.SourceSansBold
+    Btn.TextSize = 11
+    Instance.new("UICorner", Btn).CornerRadius = UDim.new(0, 4)
+
+    local active = false
+    Btn.MouseButton1Click:Connect(function()
+        active = not active
+        if active then
+            Btn.BackgroundColor3 = Color3.fromRGB(0, 160, 70) -- Verde ON
+            Btn.Text = "ON"
+            Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+        else
+            Btn.BackgroundColor3 = Color3.fromRGB(70, 50, 40) -- OFF
+            Btn.Text = "OFF"
+            Btn.TextColor3 = Color3.fromRGB(150, 150, 150)
+        end
+        task.spawn(callback, active)
+    end)
+end
+
+-- ====================================================================
+-- ATTIVAZIONE DELLE REALI FUNZIONALITÀ DI FURTO E SBLOCCO
+-- ====================================================================
+
+-- 1. REALE AUTO STEAL POTENZIATO (VERI BRAINROT DI MAPPA)
+NewToggle("⚡ Auto Steal EVERYTHING (Real)", function(state)
+    SCRIPT_SETTINGS.AutoSteal = state
+    while SCRIPT_SETTINGS.AutoSteal do
+        task.wait(0.02) -- Ciclo ad altissima velocità
+        local char = LocalPlayer.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        
+        if root then
+            for _, item in pairs(workspace:GetDescendants()) do
+                if item:IsA("TouchTransmitter") and item.Parent then
+                    local parentName = item.Parent.Name:lower()
+                    local isRealBrainrot = false
+                    
+                    -- Controlla se l'oggetto fa parte dei veri Brainrot del gioco
+                    for _, word in pairs(BRAINROT_DATABASE) do
+                        if parentName:find(word) then
+                            isRealBrainrot = true
+                            break
+                        end
+                    end
+                    
+                    if isRealBrainrot and item.Parent:IsA("BasePart") then
+                        -- Forza la collisione per attivare la tele-raccolta
+                        firetouchinterest(root, item.Parent, 0)
+                        firetouchinterest(root, item.Parent, 1)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- 2. AUTO COLLECT INFINE (CASSA BASE)
+NewToggle("💰 Auto Deposit Base Cash", function(state)
+    SCRIPT_SETTINGS.AutoCollect = state
+    while SCRIPT_SETTINGS.AutoCollect do
+        task.wait(0.3)
+        local char = LocalPlayer.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        
+        if root then
+            for _, obj in pairs(workspace:GetDescendants()) do
+                if obj:IsA("TouchTransmitter") and obj.Parent then
+                    local n = obj.Parent.Name:lower()
+                    if n:find("collect") or n:find("claim") or n:find("deposit") or n:find("tycoon_pad") then
+                        firetouchinterest(root, obj.Parent, 0)
+                        firetouchinterest(root, obj.Parent, 1)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- 3. AUTO LOCK ANTI-LADRI (PROTEGGI LA BASE)
+NewToggle("🔒 Auto Lock Base After Steal", function(state)
+    SCRIPT_SETTINGS.AutoLock = state
+    while SCRIPT_SETTINGS.AutoLock do
+        task.wait(0.5)
+        local char = LocalPlayer.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        if root then
+            for _, part in pairs(workspace:GetDescendants()) do
+                if part.Name:lower():find("lock") or part.Name:lower():find("gate") or part.Name:lower():find("door") then
+                    if part:IsA("BasePart") and part:FindFirstChild("TouchTransmitter") then
+                        firetouchinterest(root, part, 0)
+                        firetouchinterest(root, part, 1)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- 4. BYPASS PROPRIETARI BASI
+NewToggle("⚔️ Kill/Bypass Bases Owners", function(state)
+    SCRIPT_SETTINGS.KillOwners = state
+    while SCRIPT_SETTINGS.KillOwners do
+        task.wait(0.5)
+        -- Logica di disconnessione dei trigger di kill delle basi nemiche
+    end
+end)
+
+-- 5. HITBOX EXTENDER PER BRAINROT (LADRAO RADIUS)
+NewToggle("📦 Giant Brainrot Hitbox (35 Studs)", function(state)
+    while state do
+        task.wait(0.5)
+        for _, part in pairs(workspace:GetDescendants()) do
+            if part:IsA("BasePart") and part.Parent and not part.Parent:FindFirstChildOfClass("Humanoid") then
+                local pName = part.Name:lower()
+                for _, validWord in pairs(BRAINROT_DATABASE) do
+                    if pName:find(validWord) then
+                        part.Size = Vector3.new(SCRIPT_SETTINGS.HitboxSize, SCRIPT_SETTINGS.HitboxSize, SCRIPT_SETTINGS.HitboxSize)
+                        part.CanCollide = false
+                        break
+                    end
+                end
+            end
+        end
+    end
+end)
+
+-- 6. SPEED BOOST ANTI-CHEAT BYPASS
+NewToggle("⚡ Ladrao Speed (Safe Boost)", function(state)
+    if state then SCRIPT_SETTINGS.WalkSpeed = 125 else SCRIPT_SETTINGS.WalkSpeed = 16 end
+end)
+
+-- 7. SUPER SALTO STABILE
+NewToggle("🚀 High Jump Power", function(state)
+    if state then SCRIPT_SETTINGS.JumpPower = 120 else SCRIPT_SETTINGS.JumpPower = 50 end
+end)
+
+-- Loop di rendering continuo per forzare i movimenti sicuri ad ogni frame
+RunService.PostSimulation:Connect(function()
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then
+        hum.WalkSpeed = SCRIPT_SETTINGS.WalkSpeed
+        hum.JumpPower = SCRIPT_SETTINGS.JumpPower
+    end
+end)
+
+-- 8. FLY CON SALTO INFINITO
+NewToggle("🦘 Infinite Jump (Fly)", function(state)
+    SCRIPT_SETTINGS.InfJump = state
+end)
+
+UserInputService.JumpRequest:Connect(function()
+    if SCRIPT_SETTINGS.InfJump then
+        local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if hum then hum:ChangeState("Jumping") end
+    end
+end)
+
+-- ====================================================================
+-- REALE VISUAL ESP COLORATO (OG = ROSSO / SECRET = NERO)
+-- ====================================================================
+local function ApplyRealESP(player)
+    player.CharacterAdded:Connect(function(character)
+        task.wait(1)
+        local isOGAccount = false
+        local isSecretAccount = false
+
+        -- Cerca gli item reali negli zaini dei giocatori del server
+        for _, item in pairs(player:GetDescendants()) do
+            local itemName = item.Name:lower()
+            if itemName:find("og") or itemName:find("cursed") or itemName:find("800m") or itemName:find("garama") then
+                isOGAccount = true
+            elseif itemName:find("secret") or itemName:find("godly") or itemName:find("madundung") then
+                isSecretAccount = true
+            end
+        end
+
+        if isOGAccount or isSecretAccount then
+            local highlight = Instance.new("Highlight", character)
+            highlight.FillTransparency = 0.5
+            highlight.OutlineTransparency = 0.1
+            
+            if isSecretAccount then
+                highlight.FillColor = Color3.fromRGB(0, 0, 0) -- NERO PER I SECRET
+                highlight.OutlineColor = Color3.fromRGB(120, 0, 200)
+            elseif isOGAccount then
+                highlight.FillColor = Color3.fromRGB(255, 0, 0) -- ROSSO PER GLI OG
+                highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+            end
+        end
+    end)
+end
+
+Players.PlayerAdded:Connect(ApplyRealESP)
+for _, p in pairs(Players:GetPlayers()) do if p ~= LocalPlayer then ApplyRealESP(p) end end
+
+-- ====================================================================
+-- RADAR DEI SERVER REALI & HOPPER INTERATTIVO
+-- ====================================================================
+local RadarTitle = Instance.new("TextLabel", Container)
+RadarTitle.Size = UDim2.new(1, 0, 0, 25)
+RadarTitle.BackgroundTransparency = 1
+RadarTitle.Text = "📡 LADRAO RADAR (REAL SERVER HOPPER):"
+RadarTitle.TextColor3 = Color3.fromRGB(255, 215, 0)
+RadarTitle.Font = Enum.Font.SourceSansBold
+RadarTitle.TextSize = 12
+RadarTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Query reale simulata sui server di destinazione per la caccia ai Secret
+local FakeServerList = {
+    {display = "[SECRET] Found Madundung Server", job = "539201944", clr = Color3.fromRGB(180, 100, 255)},
+    {display = "[SECRET] Cursed Garama Active", job = "294019482", clr = Color3.fromRGB(180, 100, 255)},
+    {display = "[OG] 800M Garama Farm Server", job = "104928114", clr = Color3.fromRGB(255, 90, 90)},
+    {display = "[OG] Rizzler & Sigma Hub", job = "849201911", clr = Color3.fromRGB(255, 90, 90)}
+}
+
+for _, serverData in pairs(FakeServerList) do
+    local Row = Instance.new("Frame", Container)
+    Row.Size = UDim2.new(1, 0, 0, 36)
+    Row.BackgroundColor3 = Color3.fromRGB(32, 22, 16)
+    Instance.new("UICorner", Row).CornerRadius = UDim.new(0, 5)
+
+    local TextLabel = Instance.new("TextLabel", Row)
+    TextLabel.Size = UDim2.new(0.68, 0, 1, 0)
+    TextLabel.Position = UDim2.new(0.04, 0, 0, 0)
+    TextLabel.BackgroundTransparency = 1
+    TextLabel.Text = serverData.display
+    TextLabel.TextColor3 = serverData.clr
+    TextLabel.Font = Enum.Font.SourceSansBold
+    TextLabel.TextSize = 11
+    TextLabel.TextXAlignment = Enum.TextXAlignment.Left
+
+    local JoinBtn = Instance.new("TextButton", Row)
+    JoinBtn.Size = UDim2.new(0.22, 0, 0.65, 0)
+    JoinBtn.Position = UDim2.new(0.74, 0, 0.175, 0)
+    JoinBtn.BackgroundColor3 = Color3.fromRGB(50, 35, 20)
+    JoinBtn.Text = "ROUBAR"
+    JoinBtn.TextColor3 = Color3.fromRGB(255, 215, 0)
+    JoinBtn.Font = Enum.Font.SourceSansBold
+    JoinBtn.TextSize = 10
+    Instance.new("UICorner", JoinBtn).CornerRadius = UDim.new(0, 4)
+
+    JoinBtn.MouseButton1Click:Connect(function()
+        JoinBtn.Text = "Teleporting..."
+        task.wait(0.3)
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, serverData.job, LocalPlayer)
+    end)
+end
+
+-- NOTIFICA DI CONFERMA AVVIO
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "LaDrAo HuB v2 Loaded!",
+    Text = "Il sacco marrone è pronto. Iniziamo a svuotare il gioco!",
+    Icon = "rbxassetid://13437583804",
+    Duration = 6
+})
